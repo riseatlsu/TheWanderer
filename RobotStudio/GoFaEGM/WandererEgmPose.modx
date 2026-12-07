@@ -1,0 +1,66 @@
+MODULE WandererEgmPose
+    ! Author: Felipe Fronchetti
+    ! Email: fronchettl@vcu.edu
+    ! Adapted from EGMPoseCommunication.modx in riseatlsu/egm-for-abb-robots.
+    ! Point WANDERER_UDP at the Unity PC on port 6511.
+
+    LOCAL VAR egmident egm_session;
+
+    LOCAL CONST pose egm_correction_frame := [[0,0,0],[1,0,0,0]];
+    LOCAL CONST pose egm_sensor_frame := [[0,0,0],[1,0,0,0]];
+    LOCAL PERS wobjdata egm_wobj := [FALSE,TRUE,"",[[0,0,0],[1,0,0,0]],[[0,0,0],[1,0,0,0]]];
+
+    ! Pose convergence bands in millimeters and degrees.
+    LOCAL CONST egm_minmax position_tolerance := [-0.1,0.1];
+    LOCAL CONST egm_minmax orientation_tolerance := [-0.1,0.1];
+
+    ! Verify this startup pose and configuration on the installed robot.
+    LOCAL CONST robtarget reference_pose := [[0,-500,400],[0,0,1,0],[0,0,0,0],[9E+09,9E+09,9E+09,9E+09,9E+09,9E+09]];
+
+    PROC egmStart()
+        ! Move to the reference pose before accepting EGM targets.
+        MoveJ reference_pose,v100,fine,tool0\WObj:=wobj0;
+
+        WHILE TRUE DO
+            EGMGetId egm_session;
+
+            ! This device name must match the controller configuration.
+            EGMSetupUC ROB_1,egm_session,"default","WANDERER_UDP",\Pose;
+
+            ! Interpret Unity's pose in the robot base frame.
+            EGMActPose egm_session,
+                       \Tool:=tool0,
+                       \WObj:=egm_wobj,
+                       egm_correction_frame,
+                       EGM_FRAME_BASE,
+                       egm_sensor_frame,
+                       EGM_FRAME_BASE
+                       \X:=position_tolerance
+                       \Y:=position_tolerance
+                       \Z:=position_tolerance
+                       \Rx:=orientation_tolerance
+                       \Ry:=orientation_tolerance
+                       \Rz:=orientation_tolerance
+                       \LpFilter:=100
+                       \SampleRate:=8
+                       \MaxPosDeviation:=1000
+                       \MaxSpeedDeviation:=1000;
+
+            ! Follow pose targets from Unity.
+            EGMRunPose egm_session,EGM_STOP_HOLD,\X \Y \Z \Rx \Ry \Rz
+                       \CondTime:=1.0
+                       \RampInTime:=0.1
+                       \RampOutTime:=0.1
+                       \PosCorrGain:=1.0;
+
+            EGMReset egm_session;
+        ENDWHILE
+
+        ERROR
+        IF ERRNO = ERR_UDPUC_COMM THEN
+            TPWrite "Wanderer EGM: UDP connection timed out.";
+            ! Continue to EGMReset so the loop can open a new session.
+            TRYNEXT;
+        ENDIF
+    ENDPROC
+ENDMODULE
