@@ -1337,7 +1337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WandererBrain
   model: gpt-5.6-luna
-  apiKeyOverride: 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
+  apiKeyOverride:
   printRawResponse: 1
   minimumRequestedDistance: 1000
   maximumRequestedDistance: 2500
