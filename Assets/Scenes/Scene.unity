@@ -1577,7 +1577,7 @@ MonoBehaviour:
   unityUnitsToMillimeters: 0.02
   tcpRotationOffsetEulerAbb: {x: 0, y: 180, z: 0}
   centerWandererAtReferenceOnEnable: 1
-  referencePositionMillimeters: {x: 500, y: 0, z: 400}
+  referencePositionMillimeters: {x: 0, y: -500, z: 400}
 --- !u!114 &1812555176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1590,7 +1590,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2be81b839bd44b08a3852c8105312e8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TheWanderer.GoFa.EgmUdpTransport
-  localBindAddress: 127.0.0.1
+  networkMode: 1
+  localBindAddress: 192.168.125.5
   localPort: 6511
   connectionTimeoutSeconds: 1
 --- !u!114 &1812555177
@@ -1607,16 +1608,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TheWanderer.GoFa.WandererGoFaController
   coordinateConverter: {fileID: 1812555175}
   egmTransport: {fileID: 1812555176}
-  enableGoFaControl: 0
+  enableGoFaControl: 1
   transmitEgm: 0
-  debugLogging: 0
+  debugLogging: 1
   targetMode: 1
-  fixedPositionMillimeters: {x: 500, y: 0, z: 400}
+  fixedPositionMillimeters: {x: 0, y: -500, z: 400}
   fixedRotationEulerAbb: {x: 0, y: 180, z: 0}
-  enforceWorkspaceLimits: 1
-  clampTargetsToWorkspace: 1
-  minimumPositionMillimeters: {x: 300, y: -200, z: 200}
-  maximumPositionMillimeters: {x: 700, y: 200, z: 600}
+  minimumPositionMillimeters: {x: -200, y: -700, z: 200}
+  maximumPositionMillimeters: {x: 200, y: -300, z: 600}
   debugLogIntervalSeconds: 1
 --- !u!1 &2070912965
 GameObject:
