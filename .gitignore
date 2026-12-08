@@ -108,5 +108,8 @@ README.md
 .env
 /Assets/_Recovery/
 
+# Python virtual environment
+/.venv/
+
 # Standalone WebAR documentation
 !/web-ar/README.md
