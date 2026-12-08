@@ -1,0 +1,36 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+@import "tailwindcss" source(none);
+
+@source "./";
+@source "../marker.html";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --breakpoint-tablet: 45rem;
+  --color-background: #211a18;
+  --color-foreground: #f5eae0;
+  --color-secondary: #2e2420;
+  --color-stage: #291f1c;
+  --color-muted-foreground: #c7b4a9;
+  --color-border: #4f3d35;
+  --color-input: #8b6f61;
+  --color-ring: #e4af95;
+  --color-accent: #e4af95;
+  --color-primary: #e9d2b6;
+  --color-primary-foreground: #30211b;
+  --color-live: #b4c0a0;
+  --color-validated: #f3cf70;
+  --color-transmitted: #87caff;
+  --color-feedback: #77e9a8;
+  --color-workspace: #a2a092;
+}
+
+@layer base {
+  html { @apply scheme-dark bg-background font-sans text-foreground; }
+  body { @apply min-w-[280px]; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-ring; }
+  button:enabled, select:enabled, input[type="file"]:enabled, label[for] { @apply cursor-pointer; }
+  a { @apply underline-offset-4 hover:text-accent; }
+}

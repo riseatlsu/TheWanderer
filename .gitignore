@@ -107,3 +107,6 @@ InitTestScene*.unity*
 README.md
 .env
 /Assets/_Recovery/
+
+# Standalone WebAR documentation
+!/web-ar/README.md
